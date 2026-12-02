@@ -112,3 +112,36 @@ document.addEventListener("click", (event) => {
         menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
     }
 });
+
+
+// PROJECT CATEGORY FILTERS
+
+const projectFilters = document.querySelectorAll(".project-filter");
+const projectCards = document.querySelectorAll(".project-card");
+
+projectFilters.forEach(button => {
+    button.addEventListener("click", () => {
+        const selectedCategory = button.dataset.projectFilter;
+
+        // Update active button
+        projectFilters.forEach(filter => {
+            filter.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Show projects matching the selected category
+        projectCards.forEach(card => {
+            const cardCategory = card.dataset.category;
+
+            if (
+                selectedCategory === "all" ||
+                cardCategory === selectedCategory
+            ) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+        });
+    });
+});
